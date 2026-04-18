@@ -2,139 +2,131 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#085041;--amber:#BA7517;--amber-light:#FAEEDA;--blue:#185FA5;--blue-light:#E6F1FB;--coral:#D85A30;--coral-light:#FAECE7;--ff:'DM Sans',sans-serif;--fm:'DM Mono',monospace;}
+:root{--green:#1D9E75;--gl:#E1F5EE;--gd:#085041;--amber:#BA7517;--al:#FAEEDA;--blue:#185FA5;--bl:#E6F1FB;--coral:#D85A30;--cl:#FAECE7;--red:#A32D2D;--rl:#FCEBEB;--ff:'DM Sans',sans-serif;--fm:'DM Mono',monospace;}
 body{font-family:var(--ff);background:var(--color-background-tertiary,#f0f0f0);color:var(--color-text-primary,#1a1a1a);font-size:14px}
 .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--color-background-primary,#fff)}
 
 /* LOGIN */
-.login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--color-background-primary,#fff)}
-.login-logo{width:64px;height:64px;background:var(--green-dark);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.login-logo svg{width:40px;height:40px}
-.login-wrap h2{font-size:20px;font-weight:600;margin-bottom:4px;text-align:center}
-.login-wrap p{font-size:13px;color:var(--color-text-secondary,#666);margin-bottom:24px;text-align:center}
-.login-card{width:100%;max-width:360px;background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:14px;padding:20px}
-.login-card label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary,#666);margin-bottom:4px;margin-top:12px}
-.login-card label:first-child{margin-top:0}
-.login-card input{width:100%;padding:9px 11px;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:8px;font-family:var(--ff);font-size:13px;background:var(--color-background-primary,#fff);color:var(--color-text-primary,#1a1a1a);outline:none}
-.login-card input:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
-.login-err{background:#FCEBEB;border:0.5px solid #E24B4A;border-radius:6px;padding:7px 10px;font-size:12px;color:#A32D2D;margin-top:10px;display:none}
-.login-hint{background:var(--green-light);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:11px;color:var(--green-dark)}
-.login-hint strong{display:block;margin-bottom:4px;font-size:12px}
+.lw{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--color-background-primary,#fff)}
+.ll{width:60px;height:60px;background:var(--gd);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ll svg{width:38px;height:38px}
+.lw h2{font-size:19px;font-weight:600;margin-bottom:3px;text-align:center}
+.lw>p{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:20px;text-align:center}
+.lc{width:100%;max-width:340px;background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:13px;padding:18px}
+.lc label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary,#666);margin-bottom:4px;margin-top:11px}
+.lc label:first-child{margin-top:0}
+.lc input{width:100%;padding:9px 10px;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:8px;font-family:var(--ff);font-size:13px;background:var(--color-background-primary,#fff);color:var(--color-text-primary);outline:none}
+.lc input:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
+.lerr{background:var(--rl);border:0.5px solid #E24B4A;border-radius:6px;padding:6px 10px;font-size:12px;color:var(--red);margin-top:9px;display:none}
+.lhint{background:var(--gl);border-radius:8px;padding:9px 11px;margin-top:11px;font-size:11px;color:var(--gd);line-height:1.7}
+.lhint strong{display:block;margin-bottom:3px;font-size:12px}
 
-/* APP SHELL */
-.topbar{background:var(--green-dark);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.topbar .logo{width:30px;height:30px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.topbar .logo svg{width:20px;height:20px}
-.topbar-text{flex:1;min-width:0}
-.topbar-text h1{font-size:14px;font-weight:600}
-.topbar-text p{font-size:10px;opacity:0.7;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar-user{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.user-avatar{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;cursor:pointer}
+/* SHELL */
+.tb{background:var(--gd);color:#fff;padding:11px 13px;display:flex;align-items:center;gap:9px}
+.tb .tbl{width:28px;height:28px;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tb .tbl svg{width:18px;height:18px}
+.tbt{flex:1;min-width:0}
+.tbt h1{font-size:13px;font-weight:600}
+.tbt p{font-size:10px;opacity:0.7;margin-top:1px}
+.tbu{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.ua{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer}
 .nav{display:flex;border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));background:var(--color-background-primary,#fff);overflow-x:auto}
-.nav button{flex:1;min-width:60px;padding:9px 2px;font-size:10px;font-family:var(--ff);font-weight:500;border:none;background:none;cursor:pointer;color:var(--color-text-secondary,#666);border-bottom:2px solid transparent;white-space:nowrap}
+.nav button{flex:1;min-width:52px;padding:8px 2px;font-size:10px;font-family:var(--ff);font-weight:500;border:none;background:none;cursor:pointer;color:var(--color-text-secondary,#666);border-bottom:2px solid transparent;white-space:nowrap;position:relative}
 .nav button.active{color:var(--green);border-bottom-color:var(--green)}
-.screen{display:none;padding:14px}
-.screen.active{display:block}
-.card{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:12px;padding:13px;margin-bottom:11px}
-.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
-.card-title{font-size:13px;font-weight:600}
-.badge{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;font-family:var(--fm)}
-.badge-green{background:var(--green-light);color:var(--green-dark)}
-.badge-amber{background:var(--amber-light);color:var(--amber)}
-.badge-blue{background:var(--blue-light);color:var(--blue)}
-label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary,#666);margin-bottom:4px;margin-top:10px}
+.nbadge{position:absolute;top:4px;right:6px;width:14px;height:14px;background:#E24B4A;border-radius:50%;font-size:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.sc{display:none;padding:13px}
+.sc.active{display:block}
+.card{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:11px;padding:12px;margin-bottom:10px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ct{font-size:13px;font-weight:600}
+.badge{font-size:9px;font-weight:500;padding:3px 7px;border-radius:20px;font-family:var(--fm)}
+.bg{background:var(--gl);color:var(--gd)}
+.ba{background:var(--al);color:var(--amber)}
+.bb{background:var(--bl);color:var(--blue)}
+.bc{background:var(--cl);color:var(--coral)}
+.br{background:var(--rl);color:var(--red)}
+.bgy{background:#f0f0e8;color:#555}
+label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary,#666);margin-bottom:3px;margin-top:9px}
 label:first-child{margin-top:0}
-input,select,textarea{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:8px;font-family:var(--ff);font-size:13px;background:var(--color-background-primary,#fff);color:var(--color-text-primary,#1a1a1a);outline:none}
+input,select,textarea{width:100%;padding:7px 9px;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:7px;font-family:var(--ff);font-size:13px;background:var(--color-background-primary,#fff);color:var(--color-text-primary);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(29,158,117,0.15)}
-textarea{resize:vertical;min-height:56px}
-.btn{width:100%;padding:10px;background:var(--green);color:#fff;border:none;border-radius:8px;font-family:var(--ff);font-size:13px;font-weight:600;cursor:pointer;margin-top:11px;transition:opacity 0.15s}
-.btn:hover{opacity:0.9}
-.btn-outline{background:none;border:0.5px solid var(--green);color:var(--green)}
-.btn-red{background:#E24B4A}
-.uid-display{background:var(--green-light);border:0.5px solid var(--green);border-radius:8px;padding:9px 12px;font-family:var(--fm);font-size:14px;font-weight:500;color:var(--green-dark);text-align:center;letter-spacing:1px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.photo-slot{border:1px dashed var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:8px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:3px;background:var(--color-background-secondary,#f8f8f8);position:relative;overflow:hidden}
+input:disabled,select:disabled,textarea:disabled{opacity:0.55;cursor:not-allowed}
+textarea{resize:vertical;min-height:52px}
+.btn{width:100%;padding:10px;background:var(--green);color:#fff;border:none;border-radius:7px;font-family:var(--ff);font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;transition:opacity 0.15s}
+.btn:hover{opacity:0.88}
+.bto{background:none;border:0.5px solid var(--green);color:var(--green)}
+.bta{background:var(--amber);color:#fff}
+.btr{background:#E24B4A;color:#fff}
+.btg{background:#888;color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.photo-slot{border:1px dashed var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:7px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:3px;background:var(--color-background-secondary,#f8f8f8);overflow:hidden;position:relative}
 .photo-slot span{font-size:10px;color:var(--color-text-secondary,#888);z-index:1}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}
-.loc-tag{display:flex;align-items:center;gap:6px;background:var(--blue-light);border-radius:6px;padding:6px 10px;margin-top:7px}
-.loc-tag span{font-size:11px;color:var(--blue);font-family:var(--fm)}
-.activity-item{border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:10px;padding:9px 11px;margin-bottom:7px}
-.activity-item .a-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
-.activity-item .a-name{font-size:12px;font-weight:600}
-.activity-item .a-date{font-size:10px;color:var(--color-text-secondary,#888);font-family:var(--fm)}
-.activity-item .a-detail{font-size:11px;color:var(--color-text-secondary,#666);margin-top:3px}
-.activity-item .a-photos{display:flex;gap:4px;margin-top:5px}
-.activity-item .a-photos .thumb{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px}
-.search-box{position:relative;margin-bottom:11px}
-.search-box input{padding-left:32px}
-.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:0.4}
-.farmer-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:10px;margin-bottom:6px;cursor:pointer;transition:background 0.1s}
-.farmer-row:hover{background:var(--color-background-secondary,#f8f8f8)}
-.farmer-avatar{width:36px;height:36px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--green-dark);flex-shrink:0}
-.farmer-info{flex:1;min-width:0}
-.farmer-info .fname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.farmer-info .fuid{font-size:10px;color:var(--color-text-secondary,#888);font-family:var(--fm)}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
-.stat-card{background:var(--color-background-secondary,#f5f5f5);border-radius:8px;padding:9px 11px}
-.stat-card .sv{font-size:20px;font-weight:600}
-.stat-card .sl{font-size:10px;color:var(--color-text-secondary,#888);margin-top:2px}
-.step-dots{display:flex;gap:6px;justify-content:center;margin:7px 0 14px}
-.step-dots span{width:7px;height:7px;border-radius:50%;background:var(--color-border-secondary,rgba(0,0,0,0.15));transition:background 0.2s}
-.step-dots span.active{background:var(--green)}
-.section-label{font-size:11px;font-weight:600;color:var(--color-text-secondary,#888);letter-spacing:0.5px;text-transform:uppercase;margin:14px 0 7px}
-.toggle-row{display:flex;gap:6px;margin-bottom:7px}
-.toggle-btn{flex:1;padding:7px;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));border-radius:8px;background:none;font-family:var(--ff);font-size:12px;font-weight:500;cursor:pointer;color:var(--color-text-secondary,#666);transition:all 0.15s}
-.toggle-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
-.alert{background:var(--amber-light);border:0.5px solid var(--amber);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--amber);margin-bottom:9px}
-.divider{height:0.5px;background:var(--color-border-tertiary,rgba(0,0,0,0.08));margin:11px 0}
-.empty-state{text-align:center;padding:32px 20px;color:var(--color-text-secondary,#888)}
-.empty-state .ei{font-size:28px;margin-bottom:7px;opacity:0.5}
-.empty-state p{font-size:12px}
-.project-pill{display:inline-flex;align-items:center;gap:4px;background:var(--green-light);border-radius:20px;padding:3px 9px;font-size:10px;font-weight:600;color:var(--green-dark);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.new-project-row{display:flex;gap:6px;margin-top:6px}
-.new-project-row input{flex:1;margin-top:0}
-.new-project-row button{width:auto;margin-top:0;padding:8px 11px;font-size:12px;flex-shrink:0}
-.project-tag{display:flex;align-items:center;gap:6px;background:var(--green-light);border-radius:6px;padding:5px 9px;margin-top:5px}
-.project-tag span{font-size:12px;color:var(--green-dark);font-weight:500}
-.filter-row{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
-.filter-chip{padding:4px 9px;border-radius:20px;font-size:10px;font-weight:500;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));background:none;cursor:pointer;font-family:var(--ff);color:var(--color-text-secondary,#666);transition:all 0.15s}
-.filter-chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:6px}
+.loc-tag{display:flex;align-items:center;gap:5px;background:var(--bl);border-radius:6px;padding:5px 9px;margin-top:6px}
+.loc-tag span{font-size:10px;color:var(--blue);font-family:var(--fm)}
+.divider{height:0.5px;background:var(--color-border-tertiary,rgba(0,0,0,0.08));margin:10px 0}
+.empty{text-align:center;padding:28px 16px;color:var(--color-text-secondary,#888)}
+.empty .ei{font-size:26px;margin-bottom:6px;opacity:0.5}
+.empty p{font-size:12px}
+.sl{font-size:10px;font-weight:600;color:var(--color-text-secondary,#888);letter-spacing:0.5px;text-transform:uppercase;margin:13px 0 6px}
 
-/* DOWNLOAD SCREEN */
-.dl-option{border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:10px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px}
-.dl-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.dl-info{flex:1}
-.dl-info .di-title{font-size:13px;font-weight:600;margin-bottom:2px}
-.dl-info .di-desc{font-size:11px;color:var(--color-text-secondary,#666)}
-.dl-btn{padding:7px 12px;border-radius:7px;background:var(--green);color:#fff;border:none;font-family:var(--ff);font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0}
-.role-badge{display:inline-flex;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600;background:var(--blue-light);color:var(--blue)}
+/* ENTRY CARDS */
+.ecard{border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:10px;padding:10px 11px;margin-bottom:8px}
+.ecard.draft{border-left:3px solid #888}
+.ecard.review{border-left:3px solid var(--amber)}
+.ecard.approved{border-left:3px solid var(--blue)}
+.ecard.final{border-left:3px solid var(--green)}
+.ecard.returned{border-left:3px solid #E24B4A}
+.eh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;gap:7px}
+.en{font-size:12px;font-weight:600;flex:1}
+.ed{font-size:10px;color:var(--color-text-secondary,#888);font-family:var(--fm)}
+.edet{font-size:11px;color:var(--color-text-secondary,#666);margin-top:3px}
+.eact{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.eact button{padding:5px 9px;border-radius:6px;font-family:var(--ff);font-size:11px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary,rgba(0,0,0,0.2));background:none;color:var(--color-text-secondary,#666);transition:all 0.12s}
+.eact button:hover{opacity:0.8}
+.eact .eb-edit{border-color:var(--green);color:var(--green)}
+.eact .eb-submit{background:var(--amber);color:#fff;border-color:var(--amber)}
+.eact .eb-approve{background:var(--blue);color:#fff;border-color:var(--blue)}
+.eact .eb-final{background:var(--green);color:#fff;border-color:var(--green)}
+.eact .eb-return{background:#E24B4A;color:#fff;border-color:#E24B4A}
+.eact .eb-delete{color:#E24B4A;border-color:#E24B4A}
+.comment-box{background:var(--rl);border:0.5px solid #E24B4A;border-radius:6px;padding:7px 9px;margin-top:6px;font-size:11px;color:var(--red)}
+.comment-box strong{display:block;font-size:10px;margin-bottom:2px;opacity:0.7}
+.pipeline{display:flex;align-items:center;gap:0;margin-bottom:12px}
+.ps{flex:1;text-align:center;font-size:10px;font-weight:500;padding:7px 4px;border-radius:0;background:var(--color-background-secondary,#f5f5f5);color:var(--color-text-secondary,#888);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.08))}
+.ps:first-child{border-radius:7px 0 0 7px}
+.ps:last-child{border-radius:0 7px 7px 0}
+.ps.active-stage{background:var(--green);color:#fff}
+.ps.done-stage{background:var(--gl);color:var(--gd)}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--color-background-primary,#fff);border-radius:14px 14px 0 0;padding:18px;width:100%;max-width:480px}
+.modal h3{font-size:15px;font-weight:600;margin-bottom:12px}
+.step-dots{display:flex;gap:5px;justify-content:center;margin:6px 0 12px}
+.step-dots span{width:6px;height:6px;border-radius:50%;background:var(--color-border-secondary,rgba(0,0,0,0.15));transition:background 0.2s}
+.step-dots span.active{background:var(--green)}
+.new-project-row{display:flex;gap:6px;margin-top:5px}
+.new-project-row input{flex:1;margin-top:0}
+.new-project-row button{width:auto;margin-top:0;padding:7px 10px;font-size:12px;flex-shrink:0}
+.ptag{display:flex;align-items:center;gap:5px;background:var(--gl);border-radius:6px;padding:4px 8px;margin-top:5px}
+.ptag span{font-size:11px;color:var(--gd);font-weight:500}
 </style>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 <div id="login-screen">
-<div class="login-wrap">
-  <div class="login-logo">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" fill="#1D9E75" stroke="#E1F5EE" stroke-width="0.8"/>
-      <path d="M12 8c0 0-3 2-3 5s3 5 3 5" stroke="#E1F5EE" stroke-width="1.2" stroke-linecap="round"/>
-      <circle cx="12" cy="12" r="2" fill="#E1F5EE"/>
-    </svg>
+<div class="lw">
+  <div class="ll">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" fill="#1D9E75" stroke="#E1F5EE" stroke-width="0.8"/><path d="M12 8c0 0-3 2-3 5s3 5 3 5" stroke="#E1F5EE" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#E1F5EE"/></svg>
   </div>
   <h2>NAF Demo Field Tracker</h2>
   <p>National Agro Foundation · Sign in to continue</p>
-  <div class="login-card">
+  <div class="lc">
     <label>Username</label>
-    <input id="login-user" type="text" placeholder="Enter username" autocomplete="username">
+    <input id="lu" type="text" placeholder="Username" autocomplete="username">
     <label>Password</label>
-    <input id="login-pass" type="password" placeholder="Enter password" autocomplete="current-password">
-    <div class="login-err" id="login-err">Incorrect username or password. Try again.</div>
-    <button class="btn" style="margin-top:14px" onclick="doLogin()">Sign In</button>
-    <div class="login-hint">
-      <strong>Demo credentials</strong>
-      Admin &nbsp;→ user: <b>admin</b> · pass: <b>naf2025</b><br>
-      Field Staff → user: <b>staff</b> · pass: <b>field123</b><br>
-      Viewer &nbsp;→ user: <b>viewer</b> · pass: <b>view123</b>
-    </div>
+    <input id="lp" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="lerr" id="lerr">Incorrect username or password.</div>
+    <button class="btn" style="margin-top:12px" onclick="doLogin()">Sign In</button>
+
   </div>
 </div>
 </div>
@@ -142,139 +134,126 @@ textarea{resize:vertical;min-height:56px}
 <!-- MAIN APP -->
 <div id="main-app" style="display:none">
 <div class="app">
-  <div class="topbar">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" fill="#1D9E75" stroke="#085041" stroke-width="1"/><path d="M12 8c0 0-3 2-3 5s3 5 3 5" stroke="#085041" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#085041"/></svg>
-    </div>
-    <div class="topbar-text">
-      <h1>NAF Demo Field Tracker</h1>
-      <p>National Agro Foundation</p>
-    </div>
-    <div class="topbar-user">
-      <div class="user-avatar" id="top-avatar" onclick="switchTab('account')">VL</div>
-    </div>
+  <div class="tb">
+    <div class="tbl"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" fill="#1D9E75" stroke="#085041" stroke-width="1"/><path d="M12 8c0 0-3 2-3 5s3 5 3 5" stroke="#085041" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#085041"/></svg></div>
+    <div class="tbt"><h1>NAF Demo Field Tracker</h1><p id="tb-subtitle">National Agro Foundation</p></div>
+    <div class="tbu"><div class="ua" id="top-av" onclick="switchTab('account')">AD</div></div>
   </div>
-
-  <nav class="nav">
-    <button class="active" onclick="switchTab('register')" id="nav-register">Register</button>
-    <button onclick="switchTab('log')" id="nav-log">Log Activity</button>
-    <button onclick="switchTab('farmers')" id="nav-farmers">Farmers</button>
-    <button onclick="switchTab('summary')" id="nav-summary">Summary</button>
-    <button onclick="switchTab('download')" id="nav-download">Download</button>
-    <button onclick="switchTab('account')" id="nav-account">Account</button>
-  </nav>
+  <nav class="nav" id="main-nav"></nav>
 
   <!-- REGISTER -->
-  <div class="screen active" id="screen-register">
-    <div class="step-dots"><span class="active" id="dot-1"></span><span id="dot-2"></span><span id="dot-3"></span></div>
-    <div id="reg-step-1">
+  <div class="sc" id="sc-register">
+    <div class="step-dots"><span class="active" id="d1"></span><span id="d2"></span><span id="d3"></span></div>
+    <div id="rs1">
       <div class="card">
-        <div class="card-header"><span class="card-title">Project & farmer details</span><span class="badge badge-green">Step 1/3</span></div>
+        <div class="ch"><span class="ct">Project & farmer details</span><span class="badge bg">Step 1/3</span></div>
         <label>Project Name</label>
-        <select id="r-project" onchange="onProjectChange()"><option value="">Select project</option></select>
+        <select id="rp" onchange="onPC()"><option value="">Select project</option></select>
         <div class="new-project-row">
-          <input id="new-project-input" type="text" placeholder="Or add new project...">
-          <button class="btn" onclick="addProject()">Add</button>
+          <input id="npi" type="text" placeholder="Or add new project...">
+          <button class="btn" onclick="addProj()">Add</button>
         </div>
-        <div id="selected-project-tag" style="display:none" class="project-tag"><span>📁</span><span id="selected-project-name">—</span></div>
+        <div id="ptag" style="display:none" class="ptag"><span>📁</span><span id="ptagn">—</span></div>
         <div class="divider"></div>
-        <label>Full Name</label><input id="r-name" type="text" placeholder="e.g. Annadurai Nagarajan">
-        <label>Father / Husband Name</label><input id="r-fname" type="text" placeholder="e.g. Nagarajan">
-        <div class="row2">
-          <div><label>Village</label><input id="r-village" type="text" placeholder="Village"></div>
-          <div><label>Block</label><input id="r-block" type="text" placeholder="Block"></div>
-        </div>
-        <label>Mobile Number</label><input id="r-mobile" type="tel" placeholder="10-digit">
-        <button class="btn" onclick="regStep2()">Next →</button>
+        <label>Full Name</label><input id="rn" type="text" placeholder="Farmer full name">
+        <label>Father / Husband Name</label><input id="rfn" type="text" placeholder="Father name">
+        <div class="row2"><div><label>Village</label><input id="rv" type="text" placeholder="Village"></div><div><label>Block</label><input id="rb" type="text" placeholder="Block"></div></div>
+        <label>Mobile</label><input id="rm" type="tel" placeholder="10-digit">
+        <button class="btn" onclick="rs2()">Next →</button>
       </div>
     </div>
-    <div id="reg-step-2" style="display:none">
+    <div id="rs2" style="display:none">
       <div class="card">
-        <div class="card-header"><span class="card-title">Land & crop details</span><span class="badge badge-amber">Step 2/3</span></div>
-        <div class="project-tag" style="margin-bottom:9px"><span>📁</span><span id="step2-project-name" style="font-size:12px;color:var(--green-dark);font-weight:500">—</span></div>
-        <div class="row2">
-          <div><label>Total Land (acres)</label><input id="r-land" type="number" step="0.25" placeholder="e.g. 2.5"></div>
-          <div><label>Demo Area (acres)</label><input id="r-demo" type="number" step="0.25" placeholder="e.g. 1"></div>
-        </div>
+        <div class="ch"><span class="ct">Land & crop details</span><span class="badge ba">Step 2/3</span></div>
+        <div class="ptag" style="margin-bottom:9px"><span>📁</span><span id="s2pn" style="font-size:11px;color:var(--gd);font-weight:500">—</span></div>
+        <div class="row2"><div><label>Total Land (ac)</label><input id="rl" type="number" step="0.25" placeholder="e.g. 2.5"></div><div><label>Demo Area (ac)</label><input id="rd" type="number" step="0.25" placeholder="e.g. 1"></div></div>
         <label>Irrigation</label>
-        <select id="r-irr"><option>Well</option><option>Canal</option><option>Drip</option><option>Rainfed</option><option>Borewell</option></select>
-        <label>Cropping Pattern</label><input id="r-crop-pattern" placeholder="e.g. Paddy - Paddy">
+        <select id="ri"><option>Well</option><option>Canal</option><option>Drip</option><option>Rainfed</option><option>Borewell</option></select>
+        <label>Cropping Pattern</label><input id="rcp" placeholder="e.g. Paddy - Paddy">
         <label>Crop & Variety</label>
-        <div class="row2"><input id="r-crop" placeholder="Crop"><input id="r-variety" placeholder="Variety"></div>
-        <label>Date of Sowing</label><input id="r-dos" type="date">
-        <label>Soil Test Report No.</label><input id="r-soil-no" placeholder="e.g. NAF/LSD/117/2025-26">
-        <div style="display:flex;gap:7px;margin-top:11px">
-          <button class="btn btn-outline" style="margin-top:0" onclick="showStep(1)">← Back</button>
-          <button class="btn" style="margin-top:0" onclick="regStep3()">Next →</button>
+        <div class="row2"><input id="rc" placeholder="Crop"><input id="rvar" placeholder="Variety"></div>
+        <label>Date of Sowing</label><input id="rdos" type="date">
+        <label>Soil Test Report No.</label><input id="rst" placeholder="e.g. NAF/LSD/117/2025-26">
+        <div style="display:flex;gap:7px;margin-top:10px">
+          <button class="btn bto" style="margin-top:0" onclick="showStep(1)">← Back</button>
+          <button class="btn" style="margin-top:0" onclick="rs3()">Next →</button>
         </div>
       </div>
     </div>
-    <div id="reg-step-3" style="display:none">
+    <div id="rs3" style="display:none">
       <div class="card">
-        <div class="card-header"><span class="card-title">Location & photo</span><span class="badge badge-blue">Step 3/3</span></div>
-        <div class="alert">GPS captured once here — reused for all future activity entries.</div>
-        <button class="btn btn-outline" style="margin-top:0;margin-bottom:7px" onclick="captureGPS()">📍 Capture GPS Location</button>
-        <div class="loc-tag" id="gps-display" style="display:none"><span id="gps-text">—</span></div>
+        <div class="ch"><span class="ct">Location & photo</span><span class="badge bb">Step 3/3</span></div>
+        <div style="background:var(--al);border:0.5px solid var(--amber);border-radius:7px;padding:7px 9px;font-size:11px;color:var(--amber);margin-bottom:8px">GPS captured once — reused for all future entries.</div>
+        <button class="btn bto" style="margin-top:0;margin-bottom:6px" onclick="captureGPS()">📍 Capture GPS Location</button>
+        <div class="loc-tag" id="gpsd" style="display:none"><span id="gpst">—</span></div>
         <div class="divider"></div>
         <label>Farmer Photo</label>
-        <div class="photo-grid"><div class="photo-slot" onclick="simulatePhoto(this)"><span style="font-size:18px">📷</span><span>Farmer</span></div></div>
+        <div class="photo-grid"><div class="photo-slot" onclick="simPhoto(this)"><span style="font-size:17px">📷</span><span>Farmer</span></div></div>
         <label>Field Photo</label>
-        <div class="photo-grid"><div class="photo-slot" onclick="simulatePhoto(this)"><span style="font-size:18px">🌾</span><span>Field</span></div></div>
-        <div style="display:flex;gap:7px;margin-top:11px">
-          <button class="btn btn-outline" style="margin-top:0" onclick="showStep(2)">← Back</button>
+        <div class="photo-grid"><div class="photo-slot" onclick="simPhoto(this)"><span style="font-size:17px">🌾</span><span>Field</span></div></div>
+        <div style="display:flex;gap:7px;margin-top:10px">
+          <button class="btn bto" style="margin-top:0" onclick="showStep(2)">← Back</button>
           <button class="btn" style="margin-top:0" onclick="completeReg()">Register Farmer ✓</button>
         </div>
       </div>
     </div>
-    <div id="reg-success" style="display:none">
-      <div class="card" style="text-align:center;padding:22px">
-        <div style="font-size:36px;margin-bottom:7px">✅</div>
-        <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:6px">Farmer registered successfully</p>
-        <div id="success-project" class="project-pill" style="margin:0 auto 9px">—</div>
-        <div class="uid-display" id="new-uid">NAF-KVIS-2025-001</div>
-        <p style="font-size:11px;color:var(--color-text-secondary);margin-top:7px">Save this ID for activity logging</p>
-        <button class="btn" style="margin-top:14px" onclick="resetReg()">Register Another</button>
-        <button class="btn btn-outline" style="margin-top:7px" onclick="switchTab('log')">Log Activity →</button>
+    <div id="rsuccess" style="display:none">
+      <div class="card" style="text-align:center;padding:20px">
+        <div style="font-size:34px;margin-bottom:6px">✅</div>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:5px">Registered successfully</p>
+        <div style="background:var(--gl);border:0.5px solid var(--green);border-radius:7px;padding:8px;font-family:var(--fm);font-size:13px;font-weight:500;color:var(--gd);letter-spacing:1px" id="new-uid">—</div>
+        <p style="font-size:10px;color:var(--color-text-secondary);margin-top:6px">Save this ID for activity logging</p>
+        <button class="btn" style="margin-top:13px" onclick="resetReg()">Register Another</button>
+        <button class="btn bto" style="margin-top:7px" onclick="switchTab('entries')">Log Activity →</button>
       </div>
     </div>
   </div>
 
-  <!-- LOG ACTIVITY -->
-  <div class="screen" id="screen-log">
-    <div id="log-search-view">
+  <!-- ENTRIES (Field Staff) -->
+  <div class="sc" id="sc-entries">
+    <div id="entry-lookup">
       <div class="card">
-        <div class="card-header"><span class="card-title">Find farmer by ID</span></div>
-        <label>Unique Farmer ID</label>
-        <input id="log-uid-input" type="text" placeholder="e.g. NAF-KVIS-2025-001" style="font-family:var(--fm);letter-spacing:0.5px">
-        <button class="btn" onclick="loadFarmerForLog()">Load Farmer →</button>
+        <div class="ch"><span class="ct">Log / edit activity entry</span></div>
+        <label>Farmer UID</label>
+        <input id="euid" type="text" placeholder="NAF-KVIS-2025-001" style="font-family:var(--fm);letter-spacing:0.5px">
+        <button class="btn" onclick="loadFarmer()">Load Farmer →</button>
         <div class="divider"></div>
-        <p style="font-size:12px;color:var(--color-text-secondary);text-align:center">Recent farmers</p>
-        <div id="recent-farmers" style="margin-top:7px"></div>
+        <p style="font-size:11px;color:var(--color-text-secondary);text-align:center">Recent farmers</p>
+        <div id="recent-list" style="margin-top:7px"></div>
       </div>
     </div>
-    <div id="log-form-view" style="display:none">
-      <div class="card" style="background:var(--green-light);border-color:var(--green)">
-        <div style="display:flex;align-items:center;gap:9px">
-          <div class="farmer-avatar" id="lf-avatar">AN</div>
+    <div id="entry-form" style="display:none">
+      <div class="card" style="background:var(--gl);border-color:var(--green)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:34px;height:34px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0" id="ef-av">AN</div>
           <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:600" id="lf-name">—</div>
-            <div style="font-size:10px;color:var(--green-dark);font-family:var(--fm)" id="lf-uid">—</div>
-            <div style="font-size:10px;color:var(--green-dark)" id="lf-crop">—</div>
-            <div id="lf-project" class="project-pill" style="margin-top:3px">—</div>
+            <div style="font-size:13px;font-weight:600" id="ef-name">—</div>
+            <div style="font-size:10px;color:var(--gd);font-family:var(--fm)" id="ef-uid">—</div>
+            <div style="font-size:10px;color:var(--gd)" id="ef-crop">—</div>
           </div>
-          <button onclick="clearFarmerLog()" style="background:none;border:none;cursor:pointer;color:var(--green-dark);font-size:16px;flex-shrink:0">✕</button>
+          <button onclick="clearEntry()" style="background:none;border:none;cursor:pointer;color:var(--gd);font-size:15px;flex-shrink:0">✕</button>
         </div>
       </div>
-      <div class="card">
-        <div class="card-header"><span class="card-title">Activity entry</span><span class="badge badge-green" id="log-entry-count">Entry #1</span></div>
+
+      <!-- pipeline indicator -->
+      <div class="pipeline">
+        <div class="ps active-stage" id="pip-draft">Draft</div>
+        <div class="ps" id="pip-review">Review</div>
+        <div class="ps" id="pip-approved">Approved</div>
+        <div class="ps" id="pip-final">Final</div>
+      </div>
+
+      <div class="card" id="entry-fields-card">
+        <div class="ch"><span class="ct" id="ef-mode-label">New Entry (Draft)</span><span class="badge bgy" id="ef-status-badge">DRAFT</span></div>
+        <div id="return-comment-display" style="display:none" class="comment-box"><strong>Reviewer comment</strong><span id="rc-text">—</span></div>
         <label>Plot Type</label>
-        <div class="toggle-row">
-          <button class="toggle-btn active" id="toggle-demo" onclick="setPlot('demo')">Demo Plot</button>
-          <button class="toggle-btn" id="toggle-control" onclick="setPlot('control')">Control Plot</button>
+        <div style="display:flex;gap:6px;margin-bottom:7px">
+          <button class="btn" id="tb-demo" onclick="setPlot('demo')" style="margin-top:0;flex:1;padding:7px;font-size:12px">Demo Plot</button>
+          <button class="btn bto" id="tb-ctrl" onclick="setPlot('control')" style="margin-top:0;flex:1;padding:7px;font-size:12px">Control Plot</button>
         </div>
-        <label>Date</label><input id="log-date" type="date">
+        <label>Date</label><input id="e-date" type="date">
         <label>Activity</label>
-        <select id="log-activity">
+        <select id="e-act">
           <option value="">Select activity</option>
           <optgroup label="Land Preparation"><option>Land preparation – cultivator</option><option>Land preparation – rotavator</option><option>Bund plastering</option></optgroup>
           <optgroup label="Seeds & Sowing"><option>Seed procurement</option><option>Seed treatment</option><option>Direct sowing – drum seeder</option><option>Transplanting</option></optgroup>
@@ -285,474 +264,448 @@ textarea{resize:vertical;min-height:56px}
           <option value="other">Other (specify below)</option>
         </select>
         <label>Description / Observation</label>
-        <textarea id="log-desc" placeholder="Quantity, rate, notes..."></textarea>
+        <textarea id="e-desc" placeholder="Quantity, rate, observations..."></textarea>
         <div class="row2">
-          <div><label>Quantity</label><input id="log-qty" type="number" placeholder="Qty"></div>
-          <div><label>Expense (₹)</label><input id="log-exp" type="number" placeholder="Amount"></div>
+          <div><label>Quantity</label><input id="e-qty" type="number" placeholder="Qty"></div>
+          <div><label>Expense (₹)</label><input id="e-exp" type="number" placeholder="Amount"></div>
         </div>
-        <label>Photos (up to 3)</label>
+        <label>Photos</label>
         <div class="photo-grid">
-          <div class="photo-slot" onclick="simulatePhoto(this)"><span style="font-size:18px">📷</span><span>Photo 1</span></div>
-          <div class="photo-slot" onclick="simulatePhoto(this)"><span style="font-size:18px">📷</span><span>Photo 2</span></div>
-          <div class="photo-slot" onclick="simulatePhoto(this)"><span style="font-size:18px">📷</span><span>Photo 3</span></div>
+          <div class="photo-slot" onclick="simPhoto(this)"><span style="font-size:17px">📷</span><span>Photo 1</span></div>
+          <div class="photo-slot" onclick="simPhoto(this)"><span style="font-size:17px">📷</span><span>Photo 2</span></div>
+          <div class="photo-slot" onclick="simPhoto(this)"><span style="font-size:17px">📷</span><span>Photo 3</span></div>
         </div>
-        <p style="font-size:10px;color:var(--color-text-secondary);margin-top:3px">GPS reused from registration</p>
-        <button class="btn" onclick="submitActivity()">Save Activity ✓</button>
+        <p style="font-size:10px;color:var(--color-text-secondary);margin-top:3px">GPS from registration reused</p>
+        <div style="display:flex;gap:6px;margin-top:10px" id="entry-action-btns">
+          <button class="btn btg" style="margin-top:0;flex:1" onclick="saveEntry('draft')">Save Draft</button>
+          <button class="btn bta" style="margin-top:0;flex:1" onclick="saveEntry('review')">Submit for Review →</button>
+        </div>
       </div>
-      <div class="section-label">Previous entries</div>
-      <div id="farmer-activities"></div>
+
+      <div class="sl">Entries for this farmer</div>
+      <div id="farmer-entry-list"></div>
     </div>
   </div>
 
-  <!-- FARMERS -->
-  <div class="screen" id="screen-farmers">
-    <div class="stats-grid">
-      <div class="stat-card"><div class="sv" id="total-farmers">0</div><div class="sl">Registered</div></div>
-      <div class="stat-card"><div class="sv" id="total-entries">0</div><div class="sl">Entries</div></div>
-    </div>
-    <div class="search-box">
-      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="farmer-search" placeholder="Search name, village, project..." oninput="renderFarmerList()">
-    </div>
-    <div class="filter-row" id="project-filters"></div>
-    <div id="farmer-list"></div>
-  </div>
-
-  <!-- SUMMARY -->
-  <div class="screen" id="screen-summary">
+  <!-- REVIEW (Reviewer) -->
+  <div class="sc" id="sc-review">
     <div class="card">
-      <div class="card-header"><span class="card-title">Season summary</span><span class="badge badge-green">Live</span></div>
-      <label style="margin-top:0">Filter by project</label>
-      <select id="summary-project-filter" onchange="renderSummary()"><option value="all">All projects</option></select>
-      <div style="margin-top:11px" id="summary-content"><div class="empty-state"><div class="ei">📊</div><p>Register farmers to see summary</p></div></div>
+      <div class="ch"><span class="ct">Pending review</span><span class="badge ba" id="review-count-badge">0</span></div>
+      <p style="font-size:11px;color:var(--color-text-secondary)">Entries submitted by field staff awaiting your review.</p>
     </div>
+    <div id="review-list"></div>
   </div>
 
-  <!-- DOWNLOAD -->
-  <div class="screen" id="screen-download">
+  <!-- APPROVE (Admin) -->
+  <div class="sc" id="sc-approve">
     <div class="card">
-      <div class="card-header"><span class="card-title">Export data</span><span class="badge badge-blue" id="dl-role-badge">Admin</span></div>
+      <div class="ch"><span class="ct">Reviewer-approved entries</span><span class="badge bb" id="approve-count-badge">0</span></div>
+      <p style="font-size:11px;color:var(--color-text-secondary)">Entries reviewed and approved — ready for final submission.</p>
+    </div>
+    <div id="approve-list"></div>
+  </div>
+
+  <!-- RECORDS (Admin final) -->
+  <div class="sc" id="sc-records">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px">
+      <div style="background:var(--color-background-secondary,#f5f5f5);border-radius:8px;padding:9px 11px"><div style="font-size:20px;font-weight:600" id="rec-farmers">0</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">Farmers</div></div>
+      <div style="background:var(--color-background-secondary,#f5f5f5);border-radius:8px;padding:9px 11px"><div style="font-size:20px;font-weight:600" id="rec-entries">0</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">Final entries</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">Final records</span><span class="badge bg">Verified</span></div>
       <label style="margin-top:0">Filter by project</label>
-      <select id="dl-project-filter"><option value="all">All projects</option></select>
-      <p style="font-size:11px;color:var(--color-text-secondary);margin-top:6px" id="dl-count-label">—</p>
+      <select id="rec-proj-filter" onchange="renderRecords()"><option value="all">All projects</option></select>
+      <div style="margin-top:10px" id="records-list"></div>
     </div>
-
-    <div class="dl-option">
-      <div class="dl-icon" style="background:var(--green-light)">📋</div>
-      <div class="dl-info">
-        <div class="di-title">Farmer Registration List</div>
-        <div class="di-desc">All registered farmers with UID, village, project, GPS, crop details</div>
+    <div class="card">
+      <div class="ch"><span class="ct">Download data</span><span class="badge bb" id="dl-role-b">Admin</span></div>
+      <label style="margin-top:0">Project filter</label>
+      <select id="dl-pf"><option value="all">All projects</option></select>
+      <div style="margin-top:10px">
+        <div style="border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:9px;padding:10px 11px;margin-bottom:8px;display:flex;align-items:center;gap:9px">
+          <div style="width:36px;height:36px;border-radius:7px;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📋</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:600">Farmer Registration List</div><div style="font-size:10px;color:var(--color-text-secondary)">All farmers with UID, GPS, crop, project</div></div>
+          <button style="padding:6px 10px;border-radius:6px;background:var(--green);color:#fff;border:none;font-family:var(--ff);font-size:11px;font-weight:600;cursor:pointer" onclick="dlCSV('farmers')">CSV</button>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:9px;padding:10px 11px;margin-bottom:8px;display:flex;align-items:center;gap:9px">
+          <div style="width:36px;height:36px;border-radius:7px;background:var(--al);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📅</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:600">Final Activity Log</div><div style="font-size:10px;color:var(--color-text-secondary)">Only final-approved entries</div></div>
+          <button style="padding:6px 10px;border-radius:6px;background:var(--green);color:#fff;border:none;font-family:var(--ff);font-size:11px;font-weight:600;cursor:pointer" onclick="dlCSV('activities')">CSV</button>
+        </div>
+        <div style="border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:9px;padding:10px 11px;display:flex;align-items:center;gap:9px">
+          <div style="width:36px;height:36px;border-radius:7px;background:var(--cl);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">💰</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:600">Cost of Cultivation</div><div style="font-size:10px;color:var(--color-text-secondary)">Demo vs Control expense per farmer</div></div>
+          <button style="padding:6px 10px;border-radius:6px;background:var(--green);color:#fff;border:none;font-family:var(--ff);font-size:11px;font-weight:600;cursor:pointer" onclick="dlCSV('cost')">CSV</button>
+        </div>
       </div>
-      <button class="dl-btn" onclick="downloadCSV('farmers')">CSV</button>
     </div>
-
-    <div class="dl-option">
-      <div class="dl-icon" style="background:var(--amber-light)">📅</div>
-      <div class="dl-info">
-        <div class="di-title">Activity Log</div>
-        <div class="di-desc">Day-wise activity entries with plot type, expense, date, description</div>
-      </div>
-      <button class="dl-btn" onclick="downloadCSV('activities')">CSV</button>
-    </div>
-
-    <div class="dl-option">
-      <div class="dl-icon" style="background:var(--blue-light)">💰</div>
-      <div class="dl-info">
-        <div class="di-title">Cost of Cultivation</div>
-        <div class="di-desc">Expense summary per farmer — Demo vs Control with totals</div>
-      </div>
-      <button class="dl-btn" onclick="downloadCSV('cost')">CSV</button>
-    </div>
-
-    <div class="dl-option" id="dl-full-option">
-      <div class="dl-icon" style="background:var(--coral-light)">🗂️</div>
-      <div class="dl-info">
-        <div class="di-title">Full Data Export</div>
-        <div class="di-desc">Combined farmers + activities in one file (Admin only)</div>
-      </div>
-      <button class="dl-btn" onclick="downloadCSV('full')">CSV</button>
-    </div>
-
-    <p style="font-size:11px;color:var(--color-text-secondary);text-align:center;margin-top:6px">Files open in Excel, Google Sheets, or any spreadsheet app</p>
   </div>
 
   <!-- ACCOUNT -->
-  <div class="screen" id="screen-account">
-    <div class="card" style="text-align:center;padding:20px">
-      <div id="acct-avatar" style="width:56px;height:56px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:var(--green-dark);margin:0 auto 10px">VL</div>
-      <div style="font-size:16px;font-weight:600" id="acct-name">Vel</div>
-      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px" id="acct-username">@admin</div>
-      <div class="role-badge" id="acct-role" style="margin:8px auto 0;display:inline-flex">Admin</div>
+  <div class="sc" id="sc-account">
+    <div class="card" style="text-align:center;padding:18px">
+      <div id="acct-av" style="width:52px;height:52px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:var(--gd);margin:0 auto 9px">AD</div>
+      <div style="font-size:15px;font-weight:600" id="acct-name">—</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px" id="acct-un">—</div>
+      <div style="display:inline-flex;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;background:var(--bl);color:var(--blue);margin-top:7px" id="acct-role">Admin</div>
     </div>
     <div class="card">
-      <div class="card-title" style="margin-bottom:10px">Role permissions</div>
+      <div class="ct" style="margin-bottom:9px">Role permissions</div>
       <div id="perm-list"></div>
     </div>
     <div class="card">
-      <div class="card-title" style="margin-bottom:10px">Session info</div>
-      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.8">
-        <div>Logged in as: <span style="font-weight:500;color:var(--color-text-primary)" id="sess-user">—</span></div>
-        <div>Login time: <span style="font-weight:500;color:var(--color-text-primary)" id="sess-time">—</span></div>
-        <div>Data entries this session: <span style="font-weight:500;color:var(--color-text-primary)" id="sess-entries">0</span></div>
+      <div class="ct" style="margin-bottom:9px">Approval pipeline</div>
+      <div style="font-size:12px;line-height:2;color:var(--color-text-secondary)">
+        <div>📝 <b>Field Staff</b> → creates entries, saves as draft, edits freely, submits for review</div>
+        <div>🔍 <b>Reviewer</b> → reviews submitted entries, approves or returns with comment</div>
+        <div>✅ <b>Admin</b> → gives final approval, entry locked into permanent records</div>
       </div>
     </div>
-    <button class="btn btn-red" onclick="doLogout()">Sign Out</button>
+    <button class="btn btr" onclick="doLogout()">Sign Out</button>
   </div>
 
-</div><!-- end .app -->
-</div><!-- end #main-app -->
+</div>
+</div>
+
+<!-- MODAL for reviewer comment -->
+<div class="modal-overlay" id="modal" style="display:none">
+  <div class="modal">
+    <h3 id="modal-title">Return entry</h3>
+    <label>Comment for field staff</label>
+    <textarea id="modal-comment" placeholder="Describe what needs to be corrected..." style="margin-top:4px;min-height:70px"></textarea>
+    <div style="display:flex;gap:7px;margin-top:10px">
+      <button class="btn bto" style="margin-top:0" onclick="closeModal()">Cancel</button>
+      <button class="btn btr" style="margin-top:0" id="modal-confirm-btn">Return Entry</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const USERS={
   admin:{pass:'naf2025',name:'Admin User',role:'admin',initials:'AD'},
-  staff:{pass:'field123',name:'Field Staff',role:'staff',initials:'FS'},
-  viewer:{pass:'view123',name:'Viewer',role:'viewer',initials:'VW'}
+  reviewer:{pass:'rev123',name:'Reviewer',role:'reviewer',initials:'RV'},
+  staff:{pass:'field123',name:'Field Staff',role:'staff',initials:'FS'}
 };
-const ROLES={
-  admin:{label:'Admin',perms:['Register farmers','Log activities','View all farmers','View summary','Download all data','Manage projects']},
-  staff:{label:'Field Staff',perms:['Register farmers','Log activities','View own entries','View summary']},
-  viewer:{label:'Viewer',perms:['View all farmers','View summary','Download reports']}
+const ROLE_CFG={
+  admin:{label:'Admin',tabs:['records','approve','account'],perms:['Final approval of entries','View all final records','Download all data','Manage projects','View pipeline status']},
+  reviewer:{label:'Reviewer',tabs:['review','account'],perms:['Review submitted entries','Approve entries to admin','Return entries with comments','View submission history']},
+  staff:{label:'Field Staff',tabs:['register','entries','account'],perms:['Register farmers','Create & edit activity entries (draft)','Submit entries for review','Re-edit returned entries']}
 };
+const PC=['#E1F5EE','#FAEEDA','#E6F1FB','#FAECE7','#EAF3DE'];
+const PE=['🌾','🌱','🌿','🍃','🌻'];
 
-let currentUser=null;
-let farmers=[];
-let activities=[];
-let projects=[];
-let currentFarmer=null;
-let currentPlot='demo';
-let gpsData=null;
-let activeProjectFilter='all';
-let sessionEntries=0;
-const photoColors=['#E1F5EE','#FAEEDA','#E6F1FB','#FAECE7','#EAF3DE'];
-const photoCrops=['🌾','🌱','🌿','🍃','🌻'];
+let CU=null,farmers=[],entries=[],projects=[],gpsData=null,editingEntry=null,currentFarmer=null,currentPlot='demo',modalCB=null;
 
 function doLogin(){
-  const u=document.getElementById('login-user').value.trim();
-  const p=document.getElementById('login-pass').value;
-  const err=document.getElementById('login-err');
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  const err=document.getElementById('lerr');
   if(USERS[u]&&USERS[u].pass===p){
-    currentUser={username:u,...USERS[u],loginTime:new Date().toLocaleTimeString()};
+    CU={username:u,...USERS[u]};
     err.style.display='none';
     document.getElementById('login-screen').style.display='none';
     document.getElementById('main-app').style.display='block';
-    applyRoleUI();
     initApp();
-  } else {
-    err.style.display='block';
-  }
+  } else {err.style.display='block';}
 }
-
-function doLogout(){
-  currentUser=null;
-  document.getElementById('main-app').style.display='none';
-  document.getElementById('login-screen').style.display='block';
-  document.getElementById('login-user').value='';
-  document.getElementById('login-pass').value='';
-}
-
-function applyRoleUI(){
-  const r=currentUser.role;
-  document.getElementById('top-avatar').textContent=currentUser.initials;
-  document.getElementById('acct-avatar').textContent=currentUser.initials;
-  document.getElementById('acct-name').textContent=currentUser.name;
-  document.getElementById('acct-username').textContent='@'+currentUser.username;
-  document.getElementById('acct-role').textContent=ROLES[r].label;
-  document.getElementById('dl-role-badge').textContent=ROLES[r].label;
-  document.getElementById('sess-user').textContent=currentUser.username;
-  document.getElementById('sess-time').textContent=currentUser.loginTime;
-  const pl=document.getElementById('perm-list');
-  pl.innerHTML=ROLES[r].perms.map(p=>`<div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.07));font-size:12px"><span style="color:var(--green)">✓</span>${p}</div>`).join('');
-  if(r==='viewer'){
-    document.getElementById('nav-register').style.display='none';
-    document.getElementById('nav-log').style.display='none';
-    document.getElementById('screen-register').innerHTML='<div class="empty-state" style="padding-top:60px"><div class="ei">🔒</div><p>Registration requires Field Staff or Admin access</p></div>';
-  }
-  if(r!=='admin') document.getElementById('dl-full-option').style.display='none';
-}
+function doLogout(){CU=null;document.getElementById('main-app').style.display='none';document.getElementById('login-screen').style.display='block';document.getElementById('lu').value='';document.getElementById('lp').value='';}
+document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
 
 function initApp(){
+  buildNav();
+  document.getElementById('top-av').textContent=CU.initials;
+  document.getElementById('acct-av').textContent=CU.initials;
+  document.getElementById('acct-name').textContent=CU.name;
+  document.getElementById('acct-un').textContent='@'+CU.username+' · '+ROLE_CFG[CU.role].label;
+  document.getElementById('acct-role').textContent=ROLE_CFG[CU.role].label;
+  document.getElementById('tb-subtitle').textContent='Signed in as '+CU.name;
+  document.getElementById('perm-list').innerHTML=ROLE_CFG[CU.role].perms.map(p=>`<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.07));font-size:11px"><span style="color:var(--green)">✓</span>${p}</div>`).join('');
   projects=['Krishi-Vikas (Ericsson-NAF)','TCHFL Milestone CSR','L&T Sundargarh Watershed','Raichur Agroforestry'];
-  refreshProjectDropdowns();
-  // seed demo data
-  const f={uid:'NAF-KVIS-2025-001',project:'Krishi-Vikas (Ericsson-NAF)',name:'Annadurai Nagarajan',fname:'Nagarajan',village:'Birudhur',block:'Vandavasi',mobile:'9443626001',land:'2.5',demoArea:'1',irrigation:'Well',cropPattern:'Paddy - Paddy',crop:'Paddy',variety:'Co51',dos:'2025-05-06',soilNo:'NAF/LSD/117/2025-26',gps:{lat:'12.506602',lng:'79.627312'},regDate:'2025-04-08'};
-  farmers.push(f);
-  [{activity:'Land preparation – cultivator',date:'2025-05-02',plot:'demo',expense:1500,desc:'Ploughing & bund plastering'},
-   {activity:'Seed procurement',date:'2025-05-05',plot:'demo',expense:1300,desc:'30 kg Co51 seeds'},
-   {activity:'Direct sowing – drum seeder',date:'2025-05-06',plot:'demo',expense:800,desc:'Drum seeder used'},
-   {activity:'Bio package application',date:'2025-04-29',plot:'demo',expense:2100,desc:'40 kg distributed'},
-   {activity:'Basal fertilizer – DAP',date:'2025-05-28',plot:'demo',expense:2800,desc:'100 kg DAP'},
-   {activity:'Harvest – machine',date:'2025-08-12',plot:'demo',expense:3000,desc:'35 bags, 2800 kg total'}
-  ].forEach(a=>activities.push({id:'ACT-'+Date.now()+Math.random(),farmerUid:'NAF-KVIS-2025-001',farmerName:'Annadurai Nagarajan',village:'Birudhur',project:'Krishi-Vikas (Ericsson-NAF)',...a,photos:2}));
-  updateStats();
-  renderRecentFarmers();
-  renderProjectFilters();
-  switchTab('register');
+  refreshProjDDs();
+  seedDemo();
+  switchTab(ROLE_CFG[CU.role].tabs[0]);
 }
 
-document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function buildNav(){
+  const tabs={
+    register:{label:'Register',sc:'register'},
+    entries:{label:'My Entries',sc:'entries'},
+    review:{label:'Review',sc:'review'},
+    approve:{label:'Approve',sc:'approve'},
+    records:{label:'Records',sc:'records'},
+    account:{label:'Account',sc:'account'}
+  };
+  const allowed=ROLE_CFG[CU.role].tabs;
+  const nav=document.getElementById('main-nav');
+  nav.innerHTML='';
+  allowed.forEach(t=>{
+    const btn=document.createElement('button');
+    btn.id='nav-'+t;btn.textContent=tabs[t].label;
+    btn.onclick=()=>switchTab(t);
+    nav.appendChild(btn);
+  });
+}
 
-// --- same app logic as before ---
 function switchTab(t){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   const nb=document.getElementById('nav-'+t);if(nb)nb.classList.add('active');
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const sc=document.getElementById('screen-'+t);if(sc)sc.classList.add('active');
-  if(t==='farmers')renderFarmerList();
-  if(t==='summary')renderSummary();
-  if(t==='log')renderRecentFarmers();
-  if(t==='download')updateDLCount();
-  if(t==='account'){document.getElementById('sess-entries').textContent=sessionEntries;}
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('active'));
+  const sc=document.getElementById('sc-'+t);if(sc)sc.classList.add('active');
+  if(t==='review')renderReviewList();
+  if(t==='approve')renderApproveList();
+  if(t==='records')renderRecords();
+  if(t==='entries')renderRecentList();
+  updateBadges();
 }
 
+function updateBadges(){
+  const rb=document.getElementById('nav-review');
+  const ab=document.getElementById('nav-approve');
+  if(rb){const n=entries.filter(e=>e.status==='review').length;rb.innerHTML='Review'+(n?'<span class="nbadge">'+n+'</span>':'');}
+  if(ab){const n=entries.filter(e=>e.status==='approved').length;ab.innerHTML='Approve'+(n?'<span class="nbadge">'+n+'</span>':'');}
+  const rcc=document.getElementById('review-count-badge');if(rcc)rcc.textContent=entries.filter(e=>e.status==='review').length;
+  const acc=document.getElementById('approve-count-badge');if(acc)acc.textContent=entries.filter(e=>e.status==='approved').length;
+}
+
+// --- REGISTRATION ---
 function showStep(n){
-  [1,2,3].forEach(i=>{
-    document.getElementById('reg-step-'+i).style.display=i===n?'block':'none';
-    document.getElementById('dot-'+i).classList.toggle('active',i<=n);
-  });
-  document.getElementById('reg-success').style.display='none';
+  [1,2,3].forEach(i=>{document.getElementById('rs'+i).style.display=i===n?'block':'none';document.getElementById('d'+i).classList.toggle('active',i<=n);});
+  document.getElementById('rsuccess').style.display='none';
 }
-
-function addProject(){
-  const v=document.getElementById('new-project-input').value.trim();
-  if(!v)return;
-  if(!projects.includes(v))projects.push(v);
-  refreshProjectDropdowns();
-  document.getElementById('r-project').value=v;
-  document.getElementById('new-project-input').value='';
-  onProjectChange();
-}
-
-function refreshProjectDropdowns(){
-  ['r-project','summary-project-filter','dl-project-filter'].forEach(id=>{
-    const el=document.getElementById(id);if(!el)return;
-    const isSel=id!=='r-project';
-    const cur=el.value;
-    el.innerHTML=isSel?'<option value="all">All projects</option>':'<option value="">Select project</option>';
-    projects.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;el.appendChild(o);});
-    if(cur)el.value=cur;
-  });
-  renderProjectFilters();
-}
-
-function onProjectChange(){
-  const v=document.getElementById('r-project').value;
-  const tag=document.getElementById('selected-project-tag');
-  document.getElementById('selected-project-name').textContent=v;
-  tag.style.display=v?'flex':'none';
-}
-
-function regStep2(){
-  const proj=document.getElementById('r-project').value;
-  const name=document.getElementById('r-name').value.trim();
-  const village=document.getElementById('r-village').value.trim();
-  if(!proj){alert('Please select or add a project');return;}
-  if(!name||!village){alert('Please fill Name and Village');return;}
-  document.getElementById('step2-project-name').textContent=proj;
-  showStep(2);
-}
-
-function regStep3(){
-  const land=document.getElementById('r-land').value;
-  const crop=document.getElementById('r-crop').value.trim();
-  if(!land||!crop){alert('Please fill Land area and Crop');return;}
-  showStep(3);
-}
-
+function addProj(){const v=document.getElementById('npi').value.trim();if(!v)return;if(!projects.includes(v))projects.push(v);refreshProjDDs();document.getElementById('rp').value=v;document.getElementById('npi').value='';onPC();}
+function refreshProjDDs(){['rp','rec-proj-filter','dl-pf'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const isAll=id!=='rp';const cur=el.value;el.innerHTML=isAll?'<option value="all">All projects</option>':'<option value="">Select project</option>';projects.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;el.appendChild(o);});if(cur)el.value=cur;});}
+function onPC(){const v=document.getElementById('rp').value;document.getElementById('ptagn').textContent=v;document.getElementById('ptag').style.display=v?'flex':'none';}
+function rs2(){const pj=document.getElementById('rp').value,n=document.getElementById('rn').value.trim(),v=document.getElementById('rv').value.trim();if(!pj){alert('Select a project');return;}if(!n||!v){alert('Fill Name and Village');return;}document.getElementById('s2pn').textContent=pj;showStep(2);}
+function rs3(){if(!document.getElementById('rl').value||!document.getElementById('rc').value.trim()){alert('Fill Land area and Crop');return;}showStep(3);}
 function captureGPS(){
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(pos=>{
-      gpsData={lat:pos.coords.latitude.toFixed(6),lng:pos.coords.longitude.toFixed(6)};
-      document.getElementById('gps-text').textContent='Lat: '+gpsData.lat+' · Lng: '+gpsData.lng;
-      document.getElementById('gps-display').style.display='flex';
-    },()=>setDemoGPS());
-  } else setDemoGPS();
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{gpsData={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)};setGPSUI();},()=>demoGPS());}else demoGPS();
 }
-
-function setDemoGPS(){
-  gpsData={lat:'12.506602',lng:'79.627312'};
-  document.getElementById('gps-text').textContent='Lat: 12.506602 · Lng: 79.627312 (demo)';
-  document.getElementById('gps-display').style.display='flex';
-}
-
-function generateUID(project,year){
-  const code=project.replace(/[^A-Za-z0-9]/g,'').substring(0,4).toUpperCase();
-  const n=farmers.filter(f=>f.project===project).length+1;
-  return 'NAF-'+code+'-'+year+'-'+String(n).padStart(3,'0');
-}
-
+function demoGPS(){gpsData={lat:'12.506602',lng:'79.627312'};setGPSUI();}
+function setGPSUI(){document.getElementById('gpst').textContent='Lat: '+gpsData.lat+' · Lng: '+gpsData.lng;document.getElementById('gpsd').style.display='flex';}
+function genUID(proj){const code=proj.replace(/[^A-Za-z0-9]/g,'').substring(0,4).toUpperCase();const n=farmers.filter(f=>f.project===proj).length+1;return 'NAF-'+code+'-'+new Date().getFullYear()+'-'+String(n).padStart(3,'0');}
 function completeReg(){
-  if(!gpsData){alert('Please capture GPS location');return;}
-  const project=document.getElementById('r-project').value;
-  const uid=generateUID(project,new Date().getFullYear());
-  const farmer={uid,project,name:document.getElementById('r-name').value,fname:document.getElementById('r-fname').value,village:document.getElementById('r-village').value,block:document.getElementById('r-block').value,mobile:document.getElementById('r-mobile').value,land:document.getElementById('r-land').value,demoArea:document.getElementById('r-demo').value,irrigation:document.getElementById('r-irr').value,cropPattern:document.getElementById('r-crop-pattern').value,crop:document.getElementById('r-crop').value,variety:document.getElementById('r-variety').value,dos:document.getElementById('r-dos').value,soilNo:document.getElementById('r-soil-no').value,gps:gpsData,regDate:new Date().toISOString().split('T')[0],regBy:currentUser.username};
-  farmers.push(farmer);
-  document.getElementById('new-uid').textContent=uid;
-  document.getElementById('success-project').textContent='📁 '+project;
-  [1,2,3].forEach(i=>document.getElementById('reg-step-'+i).style.display='none');
-  document.getElementById('reg-success').style.display='block';
-  updateStats();refreshProjectDropdowns();sessionEntries++;
+  if(!gpsData){alert('Capture GPS first');return;}
+  const proj=document.getElementById('rp').value;
+  const f={uid:genUID(proj),project:proj,name:document.getElementById('rn').value,fname:document.getElementById('rfn').value,village:document.getElementById('rv').value,block:document.getElementById('rb').value,mobile:document.getElementById('rm').value,land:document.getElementById('rl').value,demoArea:document.getElementById('rd').value,irrigation:document.getElementById('ri').value,cropPattern:document.getElementById('rcp').value,crop:document.getElementById('rc').value,variety:document.getElementById('rvar').value,dos:document.getElementById('rdos').value,soilNo:document.getElementById('rst').value,gps:gpsData,regDate:new Date().toISOString().split('T')[0],regBy:CU.username};
+  farmers.push(f);
+  document.getElementById('new-uid').textContent=f.uid;
+  [1,2,3].forEach(i=>document.getElementById('rs'+i).style.display='none');
+  document.getElementById('rsuccess').style.display='block';
+  refreshProjDDs();
 }
+function resetReg(){['rn','rfn','rv','rb','rm','rl','rd','rcp','rc','rvar','rdos','rst'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('rp').value='';document.getElementById('ptag').style.display='none';gpsData=null;document.getElementById('gpsd').style.display='none';document.querySelectorAll('#sc-register .photo-slot').forEach(s=>{s.innerHTML='<span style="font-size:17px">📷</span><span>Photo</span>';s.style.background='';});showStep(1);}
 
-function resetReg(){
-  ['r-name','r-fname','r-village','r-block','r-mobile','r-land','r-demo','r-crop-pattern','r-crop','r-variety','r-dos','r-soil-no'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  document.getElementById('r-project').value='';
-  document.getElementById('selected-project-tag').style.display='none';
-  gpsData=null;document.getElementById('gps-display').style.display='none';
-  document.querySelectorAll('#screen-register .photo-slot').forEach(s=>{s.innerHTML='<span style="font-size:18px">📷</span><span>Photo</span>';s.style.background='var(--color-background-secondary,#f8f8f8)';});
-  showStep(1);
-}
-
-function simulatePhoto(el){
-  const i=Math.floor(Math.random()*5);
-  el.style.background=photoColors[i];
-  el.innerHTML='<span style="font-size:26px;z-index:1">'+photoCrops[i]+'</span><span style="font-size:9px;z-index:1;color:#444">Captured</span>';
-}
-
-function renderRecentFarmers(){
-  const c=document.getElementById('recent-farmers');
-  if(!farmers.length){c.innerHTML='<p style="font-size:12px;color:var(--color-text-secondary);text-align:center">No farmers yet</p>';return;}
-  c.innerHTML=farmers.slice(-4).reverse().map(f=>`<div class="farmer-row" onclick="selectFarmerForLog('${f.uid}')"><div class="farmer-avatar">${initials(f.name)}</div><div class="farmer-info"><div class="fname">${f.name}</div><div class="fuid">${f.uid}</div><div style="font-size:10px;color:var(--green-dark)">📁 ${f.project}</div></div></div>`).join('');
-}
-
+// --- ENTRY FORM ---
 function initials(n){return n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();}
-
-function loadFarmerForLog(){selectFarmerForLog(document.getElementById('log-uid-input').value.trim());}
-
-function selectFarmerForLog(uid){
+function renderRecentList(){const c=document.getElementById('recent-list');if(!farmers.length){c.innerHTML='<p style="font-size:11px;color:var(--color-text-secondary);text-align:center">No farmers registered yet</p>';return;}c.innerHTML=farmers.slice(-4).reverse().map(f=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1));border-radius:9px;margin-bottom:5px;cursor:pointer" onclick="selectFarmer('${f.uid}')"><div style="width:32px;height:32px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--gd);flex-shrink:0">${initials(f.name)}</div><div><div style="font-size:12px;font-weight:600">${f.name}</div><div style="font-size:10px;color:var(--color-text-secondary);font-family:var(--fm)">${f.uid}</div></div></div>`).join('');}
+function loadFarmer(){selectFarmer(document.getElementById('euid').value.trim());}
+function selectFarmer(uid){
   const f=farmers.find(x=>x.uid.toLowerCase()===uid.toLowerCase());
   if(!f){alert('Farmer ID not found');return;}
-  currentFarmer=f;
-  document.getElementById('log-search-view').style.display='none';
-  document.getElementById('log-form-view').style.display='block';
-  document.getElementById('lf-avatar').textContent=initials(f.name);
-  document.getElementById('lf-name').textContent=f.name;
-  document.getElementById('lf-uid').textContent=f.uid;
-  document.getElementById('lf-crop').textContent=(f.crop||'—')+' · '+(f.variety||'—')+' · '+(f.village||'—');
-  document.getElementById('lf-project').textContent='📁 '+f.project;
-  const count=activities.filter(a=>a.farmerUid===f.uid).length;
-  document.getElementById('log-entry-count').textContent='Entry #'+(count+1);
-  document.getElementById('log-date').value=new Date().toISOString().split('T')[0];
-  renderFarmerActivities(f.uid);
+  currentFarmer=f;editingEntry=null;
+  document.getElementById('entry-lookup').style.display='none';
+  document.getElementById('entry-form').style.display='block';
+  document.getElementById('ef-av').textContent=initials(f.name);
+  document.getElementById('ef-name').textContent=f.name;
+  document.getElementById('ef-uid').textContent=f.uid;
+  document.getElementById('ef-crop').textContent=(f.crop||'—')+' · '+(f.variety||'—')+' · '+(f.village||'—');
+  document.getElementById('e-date').value=new Date().toISOString().split('T')[0];
+  setEntryFormMode('new');
+  renderFarmerEntries(f.uid);
 }
+function clearEntry(){currentFarmer=null;editingEntry=null;document.getElementById('entry-lookup').style.display='block';document.getElementById('entry-form').style.display='none';document.getElementById('euid').value='';renderRecentList();}
+function setPlot(t){currentPlot=t;document.getElementById('tb-demo').className='btn'+(t==='demo'?'':' bto')+' '+(t==='demo'?'':'');document.getElementById('tb-demo').className=t==='demo'?'btn':'btn bto';document.getElementById('tb-ctrl').className=t==='control'?'btn':'btn bto';document.getElementById('tb-demo').style.cssText='margin-top:0;flex:1;padding:7px;font-size:12px';document.getElementById('tb-ctrl').style.cssText='margin-top:0;flex:1;padding:7px;font-size:12px';}
+function setPipeline(status){const stages=['draft','review','approved','final'];const si={'draft':0,'review':1,'returned':0,'approved':2,'final':3};const idx=si[status]||0;stages.forEach((s,i)=>{const el=document.getElementById('pip-'+s);if(!el)return;el.className='ps'+(i<idx?' done-stage':i===idx?' active-stage':'');});}
 
-function clearFarmerLog(){
-  currentFarmer=null;
-  document.getElementById('log-search-view').style.display='block';
-  document.getElementById('log-form-view').style.display='none';
-  document.getElementById('log-uid-input').value='';
-  renderRecentFarmers();
-}
-
-function setPlot(t){
-  currentPlot=t;
-  document.getElementById('toggle-demo').classList.toggle('active',t==='demo');
-  document.getElementById('toggle-control').classList.toggle('active',t==='control');
-}
-
-function submitActivity(){
-  if(!currentFarmer)return;
-  const act=document.getElementById('log-activity').value;
-  const date=document.getElementById('log-date').value;
-  if(!act||!date){alert('Select activity and date');return;}
-  activities.push({id:'ACT-'+Date.now(),farmerUid:currentFarmer.uid,farmerName:currentFarmer.name,village:currentFarmer.village,project:currentFarmer.project,plot:currentPlot,date,activity:act,desc:document.getElementById('log-desc').value,qty:document.getElementById('log-qty').value,expense:parseFloat(document.getElementById('log-exp').value)||0,photos:Math.floor(Math.random()*3)+1,loggedBy:currentUser.username});
-  const count=activities.filter(a=>a.farmerUid===currentFarmer.uid).length;
-  document.getElementById('log-entry-count').textContent='Entry #'+(count+1);
-  ['log-activity','log-desc','log-qty','log-exp'].forEach(id=>document.getElementById(id).value='');
-  document.querySelectorAll('#log-form-view .photo-slot').forEach(s=>{s.innerHTML='<span style="font-size:18px">📷</span><span>Photo</span>';s.style.background='var(--color-background-secondary,#f8f8f8)';});
-  updateStats();sessionEntries++;renderFarmerActivities(currentFarmer.uid);
-}
-
-function renderFarmerActivities(uid){
-  const c=document.getElementById('farmer-activities');
-  const list=activities.filter(a=>a.farmerUid===uid).reverse();
-  if(!list.length){c.innerHTML='<div class="empty-state"><p>No activities yet</p></div>';return;}
-  c.innerHTML=list.map(a=>`<div class="activity-item"><div class="a-header"><span class="a-name">${a.activity}</span><span class="badge ${a.plot==='demo'?'badge-green':'badge-amber'}">${a.plot==='demo'?'Demo':'Control'}</span></div><div class="a-date">${a.date}</div>${a.desc?'<div class="a-detail">'+a.desc+'</div>':''}${a.expense?'<div class="a-detail" style="font-weight:500">₹'+a.expense.toLocaleString('en-IN')+'</div>':''}<div class="a-photos">${Array(a.photos).fill(0).map((_,i)=>`<div class="thumb" style="background:${photoColors[i]}">${photoCrops[i]}</div>`).join('')}</div></div>`).join('');
-}
-
-function renderProjectFilters(){
-  const c=document.getElementById('project-filters');if(!c)return;
-  c.innerHTML=`<button class="filter-chip ${activeProjectFilter==='all'?'active':''}" onclick="setProjectFilter('all')">All</button>`+projects.map(p=>`<button class="filter-chip ${activeProjectFilter===p?'active':''}" onclick="setProjectFilter('${p.replace(/'/g,"\\'")}')">${p}</button>`).join('');
-}
-
-function setProjectFilter(p){activeProjectFilter=p;renderProjectFilters();renderFarmerList();}
-
-function renderFarmerList(){
-  const q=(document.getElementById('farmer-search').value||'').toLowerCase();
-  let fl=farmers.filter(f=>f.name.toLowerCase().includes(q)||f.village.toLowerCase().includes(q)||f.uid.toLowerCase().includes(q)||(f.project||'').toLowerCase().includes(q));
-  if(activeProjectFilter!=='all')fl=fl.filter(f=>f.project===activeProjectFilter);
-  document.getElementById('total-farmers').textContent=farmers.length;
-  document.getElementById('total-entries').textContent=activities.length;
-  const c=document.getElementById('farmer-list');
-  if(!fl.length){c.innerHTML='<div class="empty-state"><div class="ei">👨‍🌾</div><p>No farmers found</p></div>';return;}
-  c.innerHTML=fl.map(f=>{const acts=activities.filter(a=>a.farmerUid===f.uid);return `<div class="farmer-row"><div class="farmer-avatar">${initials(f.name)}</div><div class="farmer-info"><div class="fname">${f.name}</div><div class="fuid">${f.uid} · ${f.village}</div><div style="font-size:10px;color:var(--green-dark)">📁 ${f.project}</div></div><span class="badge ${acts.length?'badge-green':'badge-amber'}">${acts.length?acts.length+' logged':'Pending'}</span></div>`;}).join('');
-}
-
-function renderSummary(){
-  const fv=document.getElementById('summary-project-filter').value;
-  const c=document.getElementById('summary-content');
-  if(!farmers.length){c.innerHTML='<div class="empty-state"><div class="ei">📊</div><p>Register farmers to see summary</p></div>';return;}
-  const ff=fv==='all'?farmers:farmers.filter(f=>f.project===fv);
-  const fa=fv==='all'?activities:activities.filter(a=>a.project===fv);
-  const dE=fa.filter(a=>a.plot==='demo').reduce((s,a)=>s+a.expense,0);
-  const cE=fa.filter(a=>a.plot==='control').reduce((s,a)=>s+a.expense,0);
-  c.innerHTML=`<div class="stats-grid" style="margin-top:11px"><div class="stat-card"><div class="sv">${ff.length}</div><div class="sl">Farmers</div></div><div class="stat-card"><div class="sv">${fa.length}</div><div class="sl">Entries</div></div><div class="stat-card"><div class="sv">₹${dE.toLocaleString('en-IN')}</div><div class="sl">Demo expense</div></div><div class="stat-card"><div class="sv">₹${cE.toLocaleString('en-IN')}</div><div class="sl">Control expense</div></div></div>${fv==='all'?'<div class="section-label">Project-wise</div>'+getProjBreak():''}${getTopActs(fa)}${getVillCount(ff)}`;
-}
-
-function getProjBreak(){const c={};farmers.forEach(f=>{c[f.project]=(c[f.project]||0)+1;});return Object.entries(c).map(([p,n])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.07));font-size:12px"><span>📁 ${p}</span><span class="badge badge-green">${n} farmers</span></div>`).join('');}
-function getTopActs(fa){const c={};fa.forEach(a=>{c[a.activity]=(c[a.activity]||0)+1;});const s=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5);if(!s.length)return'';return'<div class="section-label">Top activities</div>'+s.map(([n,cnt])=>`<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="flex:1;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</div><div style="width:${Math.min(cnt*20,80)}px;height:5px;background:var(--green);border-radius:3px;flex-shrink:0"></div><div style="font-size:11px;font-weight:500;min-width:14px;text-align:right">${cnt}</div></div>`).join('');}
-function getVillCount(ff){const c={};ff.forEach(f=>{c[f.village]=(c[f.village]||0)+1;});const s=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!s.length)return'';return'<div class="section-label">Village-wise</div>'+s.map(([v,n])=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.07))"><span>${v}</span><span class="badge badge-blue">${n}</span></div>`).join('');}
-
-function updateStats(){document.getElementById('total-farmers').textContent=farmers.length;document.getElementById('total-entries').textContent=activities.length;}
-
-function updateDLCount(){
-  const pf=document.getElementById('dl-project-filter').value;
-  const ff=pf==='all'?farmers:farmers.filter(f=>f.project===pf);
-  const fa=pf==='all'?activities:activities.filter(a=>a.project===pf);
-  document.getElementById('dl-count-label').textContent=ff.length+' farmers · '+fa.length+' activity entries ready to export';
-}
-
-function toCSV(rows){
-  return rows.map(r=>Object.values(r).map(v=>{
-    const s=String(v==null?'':v);
-    return s.includes(',')||s.includes('"')||s.includes('\n')?'"'+s.replace(/"/g,'""')+'"':s;
-  }).join(',')).join('\n');
-}
-
-function downloadCSV(type){
-  const pf=document.getElementById('dl-project-filter').value;
-  const ff=pf==='all'?farmers:farmers.filter(f=>f.project===pf);
-  const fa=pf==='all'?activities:activities.filter(a=>a.project===pf);
-  let csv='',filename='';
-  if(type==='farmers'){
-    const hdr='UID,Project,Farmer Name,Father Name,Village,Block,Mobile,Total Land (ac),Demo Area (ac),Irrigation,Cropping Pattern,Crop,Variety,Date of Sowing,Soil Test No,Latitude,Longitude,Reg Date,Registered By\n';
-    csv=hdr+toCSV(ff.map(f=>({uid:f.uid,project:f.project,name:f.name,fname:f.fname,village:f.village,block:f.block,mobile:f.mobile,land:f.land,demoArea:f.demoArea,irrigation:f.irrigation,cropPattern:f.cropPattern,crop:f.crop,variety:f.variety,dos:f.dos,soilNo:f.soilNo,lat:f.gps?f.gps.lat:'',lng:f.gps?f.gps.lng:'',regDate:f.regDate,regBy:f.regBy||''})));
-    filename='NAF_Farmers_'+pf.replace(/[^a-z0-9]/gi,'_')+'.csv';
-  } else if(type==='activities'){
-    const hdr='Entry ID,Farmer UID,Farmer Name,Village,Project,Plot Type,Date,Activity,Description,Quantity,Expense (Rs),Photos,Logged By\n';
-    csv=hdr+toCSV(fa.map(a=>({id:a.id,uid:a.farmerUid,name:a.farmerName,village:a.village,project:a.project,plot:a.plot,date:a.date,activity:a.activity,desc:a.desc,qty:a.qty,expense:a.expense,photos:a.photos,by:a.loggedBy||''})));
-    filename='NAF_ActivityLog_'+pf.replace(/[^a-z0-9]/gi,'_')+'.csv';
-  } else if(type==='cost'){
-    const hdr='Farmer UID,Farmer Name,Village,Project,Demo Expense (Rs),Control Expense (Rs),Total Expense (Rs),Demo Entries,Control Entries\n';
-    const rows=ff.map(f=>{
-      const da=fa.filter(a=>a.farmerUid===f.uid&&a.plot==='demo');
-      const ca=fa.filter(a=>a.farmerUid===f.uid&&a.plot==='control');
-      const de=da.reduce((s,a)=>s+a.expense,0);
-      const ce=ca.reduce((s,a)=>s+a.expense,0);
-      return{uid:f.uid,name:f.name,village:f.village,project:f.project,demoExp:de,ctrlExp:ce,total:de+ce,demoEntries:da.length,ctrlEntries:ca.length};
-    });
-    csv=hdr+toCSV(rows);
-    filename='NAF_CostOfCultivation_'+pf.replace(/[^a-z0-9]/gi,'_')+'.csv';
-  } else if(type==='full'){
-    if(currentUser.role!=='admin'){alert('Full export requires Admin access');return;}
-    const hdr='Type,UID,Project,Name,Village,Date,Activity/Crop,Plot,Expense,Extra\n';
-    const fRows=ff.map(f=>({type:'FARMER',uid:f.uid,project:f.project,name:f.name,village:f.village,date:f.regDate,detail:f.crop+' '+f.variety,plot:'—',expense:'—',extra:f.gps?f.gps.lat+','+f.gps.lng:''}));
-    const aRows=fa.map(a=>({type:'ACTIVITY',uid:a.farmerUid,project:a.project,name:a.farmerName,village:a.village,date:a.date,detail:a.activity,plot:a.plot,expense:a.expense,extra:a.desc}));
-    csv=hdr+toCSV([...fRows,...aRows]);
-    filename='NAF_FullExport_'+new Date().toISOString().split('T')[0]+'.csv';
+function setEntryFormMode(mode,entry=null){
+  const isReturned=entry&&entry.status==='returned';
+  const isSubmitted=entry&&(entry.status==='review'||entry.status==='approved'||entry.status==='final');
+  const fields=['e-date','e-act','e-desc','e-qty','e-exp'];
+  const ro=isSubmitted&&!isReturned;
+  fields.forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=ro;});
+  document.querySelectorAll('#entry-form .photo-slot').forEach(s=>s.onclick=ro?null:()=>simPhoto(s));
+  const rc=document.getElementById('return-comment-display');
+  if(isReturned&&entry.reviewComment){rc.style.display='block';document.getElementById('rc-text').textContent=entry.reviewComment;}else{rc.style.display='none';}
+  const ab=document.getElementById('entry-action-btns');
+  if(mode==='new'||isReturned){
+    ab.innerHTML=`<button class="btn btg" style="margin-top:0;flex:1" onclick="saveEntry('draft')">Save Draft</button><button class="btn bta" style="margin-top:0;flex:1" onclick="saveEntry('review')">Submit for Review →</button>`;
+    document.getElementById('ef-mode-label').textContent=isReturned?'Re-editing (Returned)':'New Entry (Draft)';
+    document.getElementById('ef-status-badge').textContent=isReturned?'RETURNED':'DRAFT';
+    document.getElementById('ef-status-badge').className='badge '+(isReturned?'br':'bgy');
+  } else if(isSubmitted){
+    ab.innerHTML=`<p style="font-size:11px;color:var(--color-text-secondary);text-align:center;padding:4px 0">Entry is under review — editing locked</p>`;
+    document.getElementById('ef-mode-label').textContent='View Entry';
+    document.getElementById('ef-status-badge').textContent=entry.status.toUpperCase();
+    document.getElementById('ef-status-badge').className='badge '+(entry.status==='final'?'bg':entry.status==='approved'?'bb':'ba');
   }
-  const blob=new Blob([csv],{type:'text/csv'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
-  URL.revokeObjectURL(url);
+  if(entry)setPipeline(entry.status);else setPipeline('draft');
+  if(entry){document.getElementById('e-date').value=entry.date||'';document.getElementById('e-act').value=entry.activity||'';document.getElementById('e-desc').value=entry.desc||'';document.getElementById('e-qty').value=entry.qty||'';document.getElementById('e-exp').value=entry.expense||'';}
+}
+
+function saveEntry(status){
+  if(!currentFarmer)return;
+  const act=document.getElementById('e-act').value;
+  const date=document.getElementById('e-date').value;
+  if(!act||!date){alert('Select activity and date');return;}
+  if(editingEntry){
+    editingEntry.status=status;editingEntry.activity=act;editingEntry.date=date;editingEntry.plot=currentPlot;editingEntry.desc=document.getElementById('e-desc').value;editingEntry.qty=document.getElementById('e-qty').value;editingEntry.expense=parseFloat(document.getElementById('e-exp').value)||0;editingEntry.reviewComment='';editingEntry.updatedBy=CU.username;editingEntry.updatedAt=new Date().toISOString();
+  } else {
+    entries.push({id:'E-'+Date.now(),farmerUid:currentFarmer.uid,farmerName:currentFarmer.name,village:currentFarmer.village,project:currentFarmer.project,status,plot:currentPlot,date,activity:act,desc:document.getElementById('e-desc').value,qty:document.getElementById('e-qty').value,expense:parseFloat(document.getElementById('e-exp').value)||0,photos:Math.floor(Math.random()*3)+1,createdBy:CU.username,reviewComment:'',history:[{action:'created as '+status,by:CU.username,at:new Date().toLocaleTimeString()}]});
+  }
+  editingEntry=null;
+  clearEntryForm();
+  renderFarmerEntries(currentFarmer.uid);
+  updateBadges();
+  alert(status==='draft'?'Saved as draft. You can edit anytime.':'Submitted for reviewer. Editing locked until returned or approved.');
+}
+
+function clearEntryForm(){document.getElementById('e-act').value='';document.getElementById('e-desc').value='';document.getElementById('e-qty').value='';document.getElementById('e-exp').value='';document.querySelectorAll('#entry-fields-card .photo-slot').forEach(s=>{s.innerHTML='<span style="font-size:17px">📷</span><span>Photo</span>';s.style.background='';});editingEntry=null;setEntryFormMode('new');}
+
+function renderFarmerEntries(uid){
+  const c=document.getElementById('farmer-entry-list');
+  const list=entries.filter(e=>e.farmerUid===uid).reverse();
+  if(!list.length){c.innerHTML='<div class="empty"><p>No entries yet</p></div>';return;}
+  c.innerHTML=list.map(e=>{
+    const canEdit=e.status==='draft'||e.status==='returned';
+    const statusClass={draft:'draft',review:'review',approved:'approved',final:'final',returned:'returned'}[e.status]||'draft';
+    const badgeCls={draft:'bgy',review:'ba',approved:'bb',final:'bg',returned:'br'}[e.status]||'bgy';
+    const rc=e.reviewComment?`<div class="comment-box"><strong>Reviewer comment</strong>${e.reviewComment}</div>`:'';
+    const editBtn=canEdit?`<button class="eact eb-edit" onclick="editEntry('${e.id}')">✏ Edit</button>`:'';
+    const submitBtn=e.status==='draft'?`<button class="eact eb-submit" onclick="quickSubmit('${e.id}')">Submit →</button>`:'';
+    return `<div class="ecard ${statusClass}"><div class="eh"><span class="en">${e.activity}</span><span class="badge ${badgeCls}">${e.status.toUpperCase()}</span></div><div class="ed">${e.date} · ${e.plot==='demo'?'Demo':'Control'} · ₹${e.expense.toLocaleString('en-IN')}</div>${e.desc?'<div class="edet">'+e.desc+'</div>':''} ${rc}<div class="eact">${editBtn}${submitBtn}</div></div>`;
+  }).join('');
+}
+
+function editEntry(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  if(e.status!=='draft'&&e.status!=='returned'){alert('This entry is under review and cannot be edited.');return;}
+  editingEntry=e;currentPlot=e.plot;
+  setEntryFormMode('edit',e);
+  document.getElementById('entry-fields-card').scrollIntoView({behavior:'smooth'});
+}
+
+function quickSubmit(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  e.status='review';e.history=(e.history||[]);e.history.push({action:'submitted for review',by:CU.username,at:new Date().toLocaleTimeString()});
+  renderFarmerEntries(currentFarmer.uid);updateBadges();
+  alert('Submitted for review. Editing locked.');
+}
+
+// --- REVIEW ---
+function renderReviewList(){
+  const c=document.getElementById('review-list');
+  const list=entries.filter(e=>e.status==='review');
+  if(!list.length){c.innerHTML='<div class="empty"><div class="ei">🔍</div><p>No entries pending review</p></div>';return;}
+  c.innerHTML=list.map(e=>`
+    <div class="ecard review">
+      <div class="eh"><span class="en">${e.activity}</span><span class="badge ba">REVIEW</span></div>
+      <div class="ed">${e.farmerName} · ${e.village} · ${e.date}</div>
+      <div class="edet">📁 ${e.project} · ${e.plot==='demo'?'Demo':'Control'} · ₹${e.expense.toLocaleString('en-IN')}</div>
+      ${e.desc?'<div class="edet" style="margin-top:3px">'+e.desc+'</div>':''}
+      <div class="eact">
+        <button class="eact eb-approve" onclick="reviewAction('${e.id}','approve')">✓ Approve</button>
+        <button class="eact eb-return" onclick="openReturnModal('${e.id}')">↩ Return with comment</button>
+      </div>
+    </div>`).join('');
+}
+
+function reviewAction(id,action){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  if(action==='approve'){e.status='approved';e.history=(e.history||[]);e.history.push({action:'approved by reviewer',by:CU.username,at:new Date().toLocaleTimeString()});alert('Entry approved and sent to Admin for final submission.');}
+  renderReviewList();updateBadges();
+}
+
+function openReturnModal(id){
+  modalCB=()=>{
+    const comment=document.getElementById('modal-comment').value.trim();
+    if(!comment){alert('Please add a comment');return;}
+    const e=entries.find(x=>x.id===id);if(!e)return;
+    e.status='returned';e.reviewComment=comment;e.history=(e.history||[]);e.history.push({action:'returned by reviewer: '+comment,by:CU.username,at:new Date().toLocaleTimeString()});
+    closeModal();renderReviewList();updateBadges();
+    alert('Entry returned to field staff with your comment.');
+  };
+  document.getElementById('modal-title').textContent='Return entry to field staff';
+  document.getElementById('modal-comment').value='';
+  document.getElementById('modal-confirm-btn').onclick=modalCB;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';modalCB=null;}
+
+// --- ADMIN APPROVE ---
+function renderApproveList(){
+  const c=document.getElementById('approve-list');
+  const list=entries.filter(e=>e.status==='approved');
+  if(!list.length){c.innerHTML='<div class="empty"><div class="ei">✅</div><p>No entries awaiting final approval</p></div>';return;}
+  c.innerHTML=list.map(e=>`
+    <div class="ecard approved">
+      <div class="eh"><span class="en">${e.activity}</span><span class="badge bb">APPROVED</span></div>
+      <div class="ed">${e.farmerName} · ${e.village} · ${e.date}</div>
+      <div class="edet">📁 ${e.project} · ${e.plot==='demo'?'Demo':'Control'} · ₹${e.expense.toLocaleString('en-IN')}</div>
+      ${e.desc?'<div class="edet" style="margin-top:3px">'+e.desc+'</div>':''}
+      <div class="eact">
+        <button class="eact eb-final" onclick="finalApprove('${e.id}')">✓ Final Submit</button>
+        <button class="eact eb-return" onclick="adminReturn('${e.id}')">↩ Return to Reviewer</button>
+      </div>
+    </div>`).join('');
+}
+
+function finalApprove(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  e.status='final';e.finalBy=CU.username;e.finalAt=new Date().toISOString();e.history=(e.history||[]);e.history.push({action:'final approval by admin',by:CU.username,at:new Date().toLocaleTimeString()});
+  renderApproveList();updateBadges();renderRecords();
+  alert('Entry locked as Final. Now in permanent records.');
+}
+
+function adminReturn(id){
+  modalCB=()=>{
+    const comment=document.getElementById('modal-comment').value.trim();
+    if(!comment){alert('Add a comment');return;}
+    const e=entries.find(x=>x.id===id);if(!e)return;
+    e.status='returned';e.reviewComment=comment;e.history=(e.history||[]);e.history.push({action:'returned by admin: '+comment,by:CU.username,at:new Date().toLocaleTimeString()});
+    closeModal();renderApproveList();updateBadges();
+    alert('Entry returned to field staff.');
+  };
+  document.getElementById('modal-title').textContent='Return entry to field staff';
+  document.getElementById('modal-comment').value='';
+  document.getElementById('modal-confirm-btn').onclick=modalCB;
+  document.getElementById('modal').style.display='flex';
+}
+
+// --- RECORDS ---
+function renderRecords(){
+  const pf=document.getElementById('rec-proj-filter')?document.getElementById('rec-proj-filter').value:'all';
+  const finalEntries=entries.filter(e=>e.status==='final'&&(pf==='all'||e.project===pf));
+  const ff=farmers.filter(f=>pf==='all'||f.project===pf);
+  document.getElementById('rec-farmers').textContent=ff.length;
+  document.getElementById('rec-entries').textContent=finalEntries.length;
+  const c=document.getElementById('records-list');
+  if(!finalEntries.length){c.innerHTML='<div class="empty"><div class="ei">📂</div><p>No final entries yet</p></div>';return;}
+  c.innerHTML=finalEntries.reverse().map(e=>`<div class="ecard final"><div class="eh"><span class="en">${e.activity}</span><span class="badge bg">FINAL</span></div><div class="ed">${e.farmerName} · ${e.village} · ${e.date}</div><div class="edet">📁 ${e.project} · ${e.plot} · ₹${e.expense.toLocaleString('en-IN')}</div></div>`).join('');
+}
+
+// --- DOWNLOAD ---
+function toCSV(rows){return rows.map(r=>Object.values(r).map(v=>{const s=String(v==null?'':v);return s.includes(',')||s.includes('"')||s.includes('\n')?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\n');}
+function dlCSV(type){
+  if(CU.role!=='admin'){alert('Download requires Admin access');return;}
+  const pf=document.getElementById('dl-pf').value;
+  const ff=pf==='all'?farmers:farmers.filter(f=>f.project===pf);
+  const fe=entries.filter(e=>e.status==='final'&&(pf==='all'||e.project===pf));
+  let csv='',fn='';
+  if(type==='farmers'){csv='UID,Project,Name,Village,Block,Mobile,Land,DemoArea,Irrigation,Crop,Variety,DOS,SoilNo,Lat,Lng,RegDate\n'+toCSV(ff.map(f=>({uid:f.uid,project:f.project,name:f.name,village:f.village,block:f.block,mobile:f.mobile,land:f.land,demo:f.demoArea,irr:f.irrigation,crop:f.crop,var:f.variety,dos:f.dos,soil:f.soilNo,lat:f.gps?f.gps.lat:'',lng:f.gps?f.gps.lng:'',reg:f.regDate})));fn='NAF_Farmers.csv';}
+  else if(type==='activities'){csv='ID,FarmerUID,FarmerName,Village,Project,Plot,Date,Activity,Desc,Qty,Expense,FinalBy\n'+toCSV(fe.map(e=>({id:e.id,uid:e.farmerUid,name:e.farmerName,village:e.village,proj:e.project,plot:e.plot,date:e.date,act:e.activity,desc:e.desc,qty:e.qty,exp:e.expense,by:e.finalBy||''})));fn='NAF_FinalActivityLog.csv';}
+  else if(type==='cost'){const rows=ff.map(f=>{const da=fe.filter(e=>e.farmerUid===f.uid&&e.plot==='demo');const ca=fe.filter(e=>e.farmerUid===f.uid&&e.plot==='control');const de=da.reduce((s,a)=>s+a.expense,0);const ce=ca.reduce((s,a)=>s+a.expense,0);return{uid:f.uid,name:f.name,village:f.village,proj:f.project,demoExp:de,ctrlExp:ce,total:de+ce,demoN:da.length,ctrlN:ca.length};});csv='UID,Name,Village,Project,DemoExpense,CtrlExpense,Total,DemoEntries,CtrlEntries\n'+toCSV(rows);fn='NAF_CostOfCultivation.csv';}
+  const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fn;a.click();URL.revokeObjectURL(url);
+}
+
+// --- PHOTO ---
+function simPhoto(el){const i=Math.floor(Math.random()*5);el.style.background=PC[i];el.innerHTML='<span style="font-size:24px;z-index:1">'+PE[i]+'</span><span style="font-size:9px;z-index:1;color:#444">Captured</span>';}
+
+// --- SEED DEMO ---
+function seedDemo(){
+  const f={uid:'NAF-KVIS-2025-001',project:'Krishi-Vikas (Ericsson-NAF)',name:'Annadurai Nagarajan',fname:'Nagarajan',village:'Birudhur',block:'Vandavasi',mobile:'9443626001',land:'2.5',demoArea:'1',irrigation:'Well',cropPattern:'Paddy - Paddy',crop:'Paddy',variety:'Co51',dos:'2025-05-06',soilNo:'NAF/LSD/117/2025-26',gps:{lat:'12.506602',lng:'79.627312'},regDate:'2025-04-08',regBy:'staff'};
+  farmers.push(f);
+  entries.push({id:'E-001',farmerUid:'NAF-KVIS-2025-001',farmerName:'Annadurai Nagarajan',village:'Birudhur',project:'Krishi-Vikas (Ericsson-NAF)',status:'final',plot:'demo',date:'2025-05-06',activity:'Direct sowing – drum seeder',desc:'Drum seeder used, 30 kg Co51',qty:'30',expense:800,photos:2,createdBy:'staff',finalBy:'admin',reviewComment:'',history:[]});
+  entries.push({id:'E-002',farmerUid:'NAF-KVIS-2025-001',farmerName:'Annadurai Nagarajan',village:'Birudhur',project:'Krishi-Vikas (Ericsson-NAF)',status:'review',plot:'demo',date:'2025-05-28',activity:'Basal fertilizer – DAP',desc:'100 kg DAP as per soil test',qty:'100',expense:2800,photos:2,createdBy:'staff',reviewComment:'',history:[]});
+  entries.push({id:'E-003',farmerUid:'NAF-KVIS-2025-001',farmerName:'Annadurai Nagarajan',village:'Birudhur',project:'Krishi-Vikas (Ericsson-NAF)',status:'draft',plot:'demo',date:'2025-06-24',activity:'Micro nutrient application',desc:'ZN 5kg, MN 3kg, B 5kg',qty:'13',expense:2007,photos:1,createdBy:'staff',reviewComment:'',history:[]});
 }
 </script>
